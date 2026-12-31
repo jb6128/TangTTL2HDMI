@@ -54,7 +54,7 @@ def bin2txt(data):
 
     selected = data[5] if data[5] in slots else 0
     out = ["# Tang TTL2HDMI profiles.  X0, Y0 and N_OFFSET are hex, as shown on the OSD.",
-           "# X0: 0040..043C in steps of 4.  Y0: 0000..01FE in steps of 2.  SCALE: 2, 4, 5 or 6.",
+           "# X0: 0040..023C in steps of 4.  Y0: 0000..007E in steps of 2.  SCALE: 2, 4, 5 or 6.",
            "# N_OFFSET: 00..7F = 0..127, 80..FF = -128..-1.  A name line takes the whole rest of the line.",
            "# freq_*: horizontal frequency (kHz) at which that N_OFFSET was set, - = not set.",
            "",
@@ -96,10 +96,10 @@ def mode_word(value, mode):
     anchor = f[2].upper()
     scale = number(f[3], 10, "SCALE")
     noff = number(f[4], 16, "N_OFFSET")
-    if not 0x40 <= x0 <= 0x43C or x0 % 4:
-        raise Error("X0 %s: must be 0040..043C in steps of 4" % f[0])
-    if not 0 <= y0 <= 0x1FE or y0 % 2:
-        raise Error("Y0 %s: must be 0000..01FE in steps of 2" % f[1])
+    if not 0x40 <= x0 <= 0x23C or x0 % 4:
+        raise Error("X0 %s: must be 0040..023C in steps of 4" % f[0])
+    if not 0 <= y0 <= 0x7E or y0 % 2:
+        raise Error("Y0 %s: must be 0000..007E in steps of 2" % f[1])
     if anchor not in ANCHOR:
         raise Error("ANCHOR '%s': must be TOP or BOTTOM" % f[2])
     if scale not in SCALES:
