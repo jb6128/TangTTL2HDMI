@@ -1,0 +1,25 @@
+// Tang Nano 20K - DB9 input pins (through voltage dividers or 74LVC245, 3V3 side)
+// Package pin numbers read from the Sipeed pin-label picture.
+// VERIFY against the Sipeed schematic before first power-up.
+// The LCD FPC connector must stay EMPTY (pins 25-31 are LCD signals).
+//
+//   in[0] DB9-2 (EGA r)         in[4] DB9-6 (I / EGA g / MDA intensity)
+//   in[1] DB9-3 (R)             in[5] DB9-7 (EGA b / MDA video)
+//   in[2] DB9-4 (G)             in[6] DB9-8 (HSYNC)
+//   in[3] DB9-5 (B)             in[7] DB9-9 (VSYNC)
+IO_LOC "in_raw[0]" 77;
+IO_LOC "in_raw[1]" 27;
+IO_LOC "in_raw[2]" 28;
+IO_LOC "in_raw[3]" 25;
+IO_LOC "in_raw[4]" 26;
+IO_LOC "in_raw[5]" 29;
+IO_LOC "in_raw[6]" 30;
+IO_LOC "in_raw[7]" 31;
+IO_PORT "in_raw[0]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_PORT "in_raw[1]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_PORT "in_raw[2]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_PORT "in_raw[3]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_PORT "in_raw[4]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_PORT "in_raw[5]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_PORT "in_raw[6]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_PORT "in_raw[7]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;

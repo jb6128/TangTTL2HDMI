@@ -1,0 +1,9 @@
+// Tang Nano 20K - on board SPI flash (MSPI pins, usable as GPIO with -use_mspi_as_gpio).  Schematic: MCLK 59, MCS_N 60, MO 61, MI 62.
+IO_LOC "mspi_clk" 59;
+IO_LOC "mspi_cs" 60;
+IO_LOC "mspi_do" 61;
+IO_LOC "mspi_di" 62;
+IO_PORT "mspi_clk" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_PORT "mspi_cs" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_PORT "mspi_do" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_PORT "mspi_di" IO_TYPE=LVCMOS33 PULL_MODE=UP;
