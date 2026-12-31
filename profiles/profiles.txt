@@ -1,0 +1,50 @@
+# Tang TTL2HDMI profiles.  X0, Y0 and N_OFFSET are hex, as shown on the OSD.
+# X0: 0040..023C in steps of 4.  Y0: 0000..007E in steps of 2.  SCALE: 2, 4, 5 or 6.
+# N_OFFSET: 00..7F = 0..127, 80..FF = -128..-1.  A name line takes the whole rest of the line.
+# freq_*: horizontal frequency (kHz) at which that N_OFFSET was set, - = not set.
+
+selected = 3                    # profile loaded at power-up, 0 = DEFAULT
+
+[1]
+name         = OAK OTI037
+mode_select  = AUTO
+#              X0    Y0    ANCHOR  SCALE  N_OFFSET
+CGA/EGA      = 00CC  000E  TOP     4      F0
+EGA2         = 0098  000E  BOTTOM  5      40
+MDA          = 00D0  000E  TOP     5      00
+HERCULES     = 00D0  000E  TOP     5      00
+freq_cga_ega = 15.80535
+freq_ega2    = 22.27798
+
+[2]
+name         = ATI WONDER 800
+mode_select  = AUTO
+#              X0    Y0    ANCHOR  SCALE  N_OFFSET
+CGA/EGA      = 00E0  000E  TOP     4      00
+EGA2         = 0098  000E  BOTTOM  5      18
+MDA          = 00AC  000E  TOP     5      BE
+HERCULES     = 00D0  000E  TOP     5      00
+freq_cga_ega = -
+freq_ega2    = -
+
+[3]
+name         = CGA
+mode_select  = AUTO
+#              X0    Y0    ANCHOR  SCALE  N_OFFSET
+CGA/EGA      = 00E0  000E  TOP     4      00
+EGA2         = 0098  000E  BOTTOM  5      18
+MDA          = 00BC  0010  TOP     5      00
+HERCULES     = 00C0  000E  TOP     5      00
+freq_cga_ega = -
+freq_ega2    = -
+
+[4]
+name         = HERCULES
+mode_select  = AUTO
+#              X0    Y0    ANCHOR  SCALE  N_OFFSET
+CGA/EGA      = 00E0  000E  TOP     4      00
+EGA2         = 0098  000E  BOTTOM  5      18
+MDA          = 00BC  0010  TOP     5      00
+HERCULES     = 00C0  000E  TOP     5      00
+freq_cga_ega = -
+freq_ega2    = -
